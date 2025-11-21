@@ -1,0 +1,49 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Lexilearn Demo",
+  "@appTitle": {
+    "description": "Main application title shown on the home screen."
+  },
+
+  "demoTitle": "Demo: Language, Theme and Zoom",
+  "@demoTitle": {
+    "description": "AppBar title for the demo page with three controls."
+  },
+
+  "changeLanguage": "Change language",
+  "@changeLanguage": {
+    "description": "Button label to change the current language."
+  },
+
+  "themeMode": "Theme",
+  "@themeMode": {
+    "description": "Label prefix to show current theme mode."
+  },
+
+  "textSize": "Text size",
+  "@textSize": {
+    "description": "Section title for text scale controls."
+  },
+
+  "increase": "Increase",
+  "@increase": {
+    "description": "Tooltip for increasing text scale (A+)."
+  },
+
+  "decrease": "Decrease",
+  "@decrease": {
+    "description": "Tooltip for decreasing text scale (A-)."
+  },
+
+  "currentScale": "Scale: {value}x",
+  "@currentScale": {
+    "description": "Describes the current text scale factor.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  }
+}
