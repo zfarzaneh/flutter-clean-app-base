@@ -7,7 +7,7 @@ import '../../config/localization/localization_state.dart';
 import '../../config/localization/l10n.dart';
 import '../../config/theme/theme.dart';
 import '../../config/theme/theme_cubit.dart';
-import '../../features/feature_home/presentation/pages/home_page.dart';
+import '../../features/feature_shell/presentation/pages/app_shell_page.dart';
 
 /// App-level wrapper that listens to system changes:
 /// - Locale
@@ -103,7 +103,7 @@ class _AppWrapperState extends State<AppWrapper>
                   );
                 },
 
-                home: const HomePage(),
+                home: const AppShellPage(),
               );
             },
           );
