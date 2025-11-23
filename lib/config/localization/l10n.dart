@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
-/// Central place to define supported locales and helpers.
+import 'app_localizations.dart';
+
+/// Helper class for localization configuration.
+///
+/// This file centralizes supported locales and the default locale.
 class L10n {
-  /// List of all supported locales in the app.
+  L10n._();
+
+  static const Locale fallbackLocale = Locale('en');
+
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('fa'),
-    Locale('ar'),
   ];
 
-  /// Fallback locale used when stored value is invalid.
-  static const Locale defaultLocale = Locale('en');
-
-  /// Convert language code (e.g. "en") to a Locale object.
-  static Locale localeFromCode(String code) {
-    return supportedLocales.firstWhere(
-          (locale) => locale.languageCode == code,
-      orElse: () => defaultLocale,
-    );
+  static List<LocalizationsDelegate<dynamic>> get localizationsDelegates {
+    return const <LocalizationsDelegate<dynamic>>[
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ];
   }
-
-  /// Convert a Locale object to its language code.
-  static String codeFromLocale(Locale locale) => locale.languageCode;
 }

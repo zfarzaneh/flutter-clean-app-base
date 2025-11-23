@@ -7,57 +7,51 @@ import '../di/locator.dart';
 
 part 'theme_state.dart';
 
+/// Cubit responsible for managing theme mode and global font scale.
+///
+/// It reads and writes values using PrefsOperator so settings survive
+/// app restarts.
 class ThemeCubit extends Cubit<ThemeState> {
-  final PrefsOperator _prefs;
-  ThemeCubit({PrefsOperator? prefs})
-      : _prefs = prefs ?? locator<PrefsOperator>(),
-        super(
-        ThemeState(
-          themeMode: (prefs ?? locator<PrefsOperator>()).loadThemeMode(),
-          fontScale: (prefs ?? locator<PrefsOperator>()).loadTextScale(),
-        ),
-      );
+  final PrefsOperator _prefsOperator;
 
-  /// User selects Light / Dark / System
-  void setTheme(ThemeMode mode) {
-    _prefs.saveThemeMode(mode);
+  ThemeCubit(this._prefsOperator) : super(ThemeState.initial()) {
+    _loadFromPrefs();
+  }
+
+  Future<void> _loadFromPrefs() async {
+    // ThemeMode
+    final themeModeString = _prefsOperator.getThemeMode();
+    ThemeMode themeMode = ThemeMode.system;
+    if (themeModeString == 'light') {
+      themeMode = ThemeMode.light;
+    } else if (themeModeString == 'dark') {
+      themeMode = ThemeMode.dark;
+    } else if (themeModeString == 'system') {
+      themeMode = ThemeMode.system;
+    }
+
+    // Font scale
+    final fontScaleValue = _prefsOperator.getFontScale() ?? 1.0;
+
+    emit(ThemeState(themeMode: themeMode, fontScale: fontScaleValue));
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
     emit(state.copyWith(themeMode: mode));
+
+    final value = switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+    };
+
+    await _prefsOperator.setThemeMode(value);
   }
 
-  /// System changes brightness (e.g. switching to dark automatically)
-  void followSystemBrightness() {
-    if (state.themeMode == ThemeMode.system) {
-      emit(state.copyWith());
-    }
+  Future<void> setFontScale(double scale) async {
+    // You can clamp the value if needed (for accessibility).
+    final clamped = scale.clamp(0.8, 1.6);
+    emit(state.copyWith(fontScale: clamped));
+    await _prefsOperator.setFontScale(clamped);
   }
-
-  /// User changes text size manually
-  void setFontScale(double scale) {
-    if (scale <= 0) return;
-    _prefs.saveTextScale(scale);
-    emit(state.copyWith(fontScale: scale));
-  }
-
-  void increaseFont([double step = 0.1]) =>
-      setFontScale((state.fontScale + step).clamp(0.6, 2.0));
-  void decreaseFont([double step = 0.1]) =>
-      setFontScale((state.fontScale - step).clamp(0.6, 2.0));
-
-  // ---------- Internal ----------
-  void _apply({required ThemeMode mode, required double scale, bool persist = true}) {
-    AppThemes.setSystemBars(mode);
-    emit(state.copyWith(themeMode: mode, fontScale: scale));
-    if (persist) {
-      //_prefs.setDarkMode(mode == ThemeMode.dark);
-    }
-  }
-
-
-
-
-
-
-
-
-
 }

@@ -1,40 +1,32 @@
-
-//import 'package:flutter_dotenv/flutter_dotenv.dart';
-//import 'package:get_it/get_it.dart';
-//import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/utils/prefs_operator.dart';
-import '../localization/localization_cubit.dart';
-import '../theme/size_config.dart';
 import '../theme/theme_cubit.dart';
+import '../localization/localization_cubit.dart';
 
+final GetIt locator = GetIt.instance;
 
-
-/// Global service locator instance
-final locator = GetIt.instance;
-
-/// Registers dependencies for the app (DB, API services, repositories).
-
-
+/// Registers all global dependencies for the application.
+///
+/// This function must be called before runApp in main.dart.
 Future<void> setupLocator() async {
+  // SharedPreferences (async dependency)
+  final sharedPreferences = await SharedPreferences.getInstance();
+  locator.registerSingleton<SharedPreferences>(sharedPreferences);
 
+  // PrefsOperator
+  locator.registerLazySingleton<PrefsOperator>(
+        () => PrefsOperator(sharedPreferences),
+  );
 
-  // --- Shared Preferences / App-level singletons ----------------------------
-  final sp = await SharedPreferences.getInstance();
-  locator.registerSingleton<SharedPreferences>(sp);
-  locator.registerLazySingleton<PrefsOperator>(() => PrefsOperator());
+  // ThemeCubit
+  locator.registerLazySingleton<ThemeCubit>(
+        () => ThemeCubit(locator<PrefsOperator>()),
+  );
 
-
-  locator.registerSingleton<SizeConfig>(SizeConfig());
-
-
-
-  // --- Cubits (App-level state) ---------------------------------------------
-  locator.registerLazySingleton<LocalizationCubit>(() => LocalizationCubit());
-  locator.registerSingleton<ThemeCubit>(ThemeCubit());
-
-
+  // LocalizationCubit
+  locator.registerLazySingleton<LocalizationCubit>(
+        () => LocalizationCubit(locator<PrefsOperator>()),
+  );
 }

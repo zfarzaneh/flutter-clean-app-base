@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
+import 'config/di/locator.dart';
+import 'core/widgets/app_wrapper.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const App());
+  await setupLocator();
+  runApp(const AppWrapper());
 }

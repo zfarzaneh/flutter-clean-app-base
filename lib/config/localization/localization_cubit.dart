@@ -1,38 +1,38 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-import '../di/locator.dart';
-import 'l10n.dart';
-import 'localization_state.dart';
+
 import '../../core/utils/prefs_operator.dart';
+import 'localization_state.dart';
 
-
-/// Handles reading and updating the current app locale.
+/// Cubit responsible for managing the current locale.
+///
+/// It persists the chosen language using PrefsOperator.
+/// When `locale` is null, the app will follow the system locale.
 class LocalizationCubit extends Cubit<LocalizationState> {
-  final PrefsOperator _prefs;
+  final PrefsOperator _prefsOperator;
 
-  LocalizationCubit({PrefsOperator? prefs})
-      : _prefs = prefs ?? locator<PrefsOperator>(),
-        super(
-        LocalizationState(
-          locale: L10n.localeFromCode(
-            (prefs ?? locator<PrefsOperator>()).getLang(),
-          ),
-        ),
-      );
-
-  /// Change locale using a Locale object.
-  void setLocale(Locale locale) {
-    if (!L10n.supportedLocales.contains(locale)) {
-      // Ignore unsupported locales defensively.
-      return;
-    }
-    _prefs.setLang(L10n.codeFromLocale(locale));
-    emit(LocalizationState(locale: locale));
+  LocalizationCubit(this._prefsOperator) : super(LocalizationState.system()) {
+    _loadFromPrefs();
   }
 
-  /// Convenience method when you only have the language code.
-  void setLocaleByCode(String code) {
-    final Locale locale = L10n.localeFromCode(code);
-    setLocale(locale);
+  Future<void> _loadFromPrefs() async {
+    final code = _prefsOperator.getLocaleCode();
+    if (code == null || code.isEmpty) {
+      emit(LocalizationState.system());
+      return;
+    }
+
+    emit(LocalizationState(locale: Locale(code)));
+  }
+
+  Future<void> setLocale(Locale? locale) async {
+    if (locale == null) {
+      emit(LocalizationState.system());
+      await _prefsOperator.setLocaleCode(null);
+      return;
+    }
+
+    emit(LocalizationState(locale: locale));
+    await _prefsOperator.setLocaleCode(locale.languageCode);
   }
 }
