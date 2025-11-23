@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_fa.dart';
 
@@ -95,58 +94,111 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
-    Locale('ar'),
     Locale('en'),
     Locale('fa'),
   ];
 
-  /// Main application title shown on the home screen.
+  /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Lexilearn Demo'**
+  /// **'Flutter Clean App Base'**
   String get appTitle;
 
-  /// AppBar title for the demo page with three controls.
+  /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
-  /// **'Demo: Language, Theme and Zoom'**
-  String get demoTitle;
+  /// **'Home'**
+  String get navHome;
 
-  /// Button label to change the current language.
+  /// No description provided for @navExplore.
   ///
   /// In en, this message translates to:
-  /// **'Change language'**
-  String get changeLanguage;
+  /// **'Explore'**
+  String get navExplore;
 
-  /// Label prefix to show current theme mode.
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSectionTheme.
   ///
   /// In en, this message translates to:
   /// **'Theme'**
-  String get themeMode;
+  String get settingsSectionTheme;
 
-  /// Section title for text scale controls.
+  /// No description provided for @settingsSectionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsSectionLanguage;
+
+  /// No description provided for @settingsSectionTextSize.
   ///
   /// In en, this message translates to:
   /// **'Text size'**
-  String get textSize;
+  String get settingsSectionTextSize;
 
-  /// Tooltip for increasing text scale (A+).
+  /// No description provided for @themeSystem.
   ///
   /// In en, this message translates to:
-  /// **'Increase'**
-  String get increase;
+  /// **'Follow system'**
+  String get themeSystem;
 
-  /// Tooltip for decreasing text scale (A-).
+  /// No description provided for @themeLight.
   ///
   /// In en, this message translates to:
-  /// **'Decrease'**
-  String get decrease;
+  /// **'Light'**
+  String get themeLight;
 
-  /// Describes the current text scale factor.
+  /// No description provided for @themeDark.
   ///
   /// In en, this message translates to:
-  /// **'Scale: {value}x'**
-  String currentScale(String value);
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @langSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get langSystem;
+
+  /// No description provided for @langEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langEnglish;
+
+  /// No description provided for @langPersian.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian'**
+  String get langPersian;
+
+  /// No description provided for @textscaleDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease text size'**
+  String get textscaleDecrease;
+
+  /// No description provided for @textscaleIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase text size'**
+  String get textscaleIncrease;
+
+  /// Shows the current text zoom level.
+  ///
+  /// In en, this message translates to:
+  /// **'Current scale: {value}x'**
+  String textscaleCurrent(double value);
 }
 
 class _AppLocalizationsDelegate
@@ -160,7 +212,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'fa'].contains(locale.languageCode);
+      <String>['en', 'fa'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -169,8 +221,6 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar':
-      return AppLocalizationsAr();
     case 'en':
       return AppLocalizationsEn();
     case 'fa':

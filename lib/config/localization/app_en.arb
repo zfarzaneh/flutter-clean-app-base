@@ -1,48 +1,32 @@
 {
-  "@@locale": "en",
+  "appTitle": "Flutter Clean App Base",
 
-  "appTitle": "Lexilearn Demo",
-  "@appTitle": {
-    "description": "Main application title shown on the home screen."
-  },
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navSettings": "Settings",
 
-  "demoTitle": "Demo: Language, Theme and Zoom",
-  "@demoTitle": {
-    "description": "AppBar title for the demo page with three controls."
-  },
+  "settingsTitle": "Settings",
+  "settingsSectionTheme": "Theme",
+  "settingsSectionLanguage": "Language",
+  "settingsSectionTextSize": "Text size",
 
-  "changeLanguage": "Change language",
-  "@changeLanguage": {
-    "description": "Button label to change the current language."
-  },
+  "themeSystem": "Follow system",
+  "themeLight": "Light",
+  "themeDark": "Dark",
 
-  "themeMode": "Theme",
-  "@themeMode": {
-    "description": "Label prefix to show current theme mode."
-  },
+  "langSystem": "Follow system",
+  "langEnglish": "English",
+  "langPersian": "Persian",
 
-  "textSize": "Text size",
-  "@textSize": {
-    "description": "Section title for text scale controls."
-  },
+  "textscaleDecrease": "Decrease text size",
+  "textscaleIncrease": "Increase text size",
 
-  "increase": "Increase",
-  "@increase": {
-    "description": "Tooltip for increasing text scale (A+)."
-  },
-
-  "decrease": "Decrease",
-  "@decrease": {
-    "description": "Tooltip for decreasing text scale (A-)."
-  },
-
-  "currentScale": "Scale: {value}x",
-  "@currentScale": {
-    "description": "Describes the current text scale factor.",
+  "textscaleCurrent": "Current scale: {value}x",
+  "@textscaleCurrent": {
+    "description": "Shows the current text zoom level.",
     "placeholders": {
       "value": {
-        "type": "String",
-        "example": "1.2"
+        "type": "double"
       }
     }
   }

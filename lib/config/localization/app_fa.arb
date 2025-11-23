@@ -1,48 +1,32 @@
 {
-  "@@locale": "fa",
+  "appTitle": "Flutter Clean App Base",
 
-  "appTitle": "دموی Lexilearn",
-  "@appTitle": {
-    "description": "عنوان اصلی برنامه که در صفحه خانه نمایش داده می‌شود."
-  },
+  "navHome": "خانه",
+  "navExplore": "کاوش",
+  "navSettings": "تنظیمات",
 
-  "demoTitle": "دمو: زبان، تم و بزرگ‌نمایی",
-  "@demoTitle": {
-    "description": "عنوان AppBar برای صفحه دمو با سه کنترل."
-  },
+  "settingsTitle": "تنظیمات",
+  "settingsSectionTheme": "تم",
+  "settingsSectionLanguage": "زبان",
+  "settingsSectionTextSize": "اندازه متن",
 
-  "changeLanguage": "تغییر زبان",
-  "@changeLanguage": {
-    "description": "متن دکمه برای تغییر زبان فعلی."
-  },
+  "themeSystem": "مطابق تنظیمات سیستم",
+  "themeLight": "روشن",
+  "themeDark": "تاریک",
 
-  "themeMode": "تم",
-  "@themeMode": {
-    "description": "برچسبی که نوع تم فعلی را نمایش می‌دهد."
-  },
+  "langSystem": "مطابق زبان سیستم",
+  "langEnglish": "انگلیسی",
+  "langPersian": "فارسی",
 
-  "textSize": "اندازه متن",
-  "@textSize": {
-    "description": "عنوان بخش مربوط به تنظیم بزرگ‌نمایی متن."
-  },
+  "textscaleDecrease": "کوچک‌تر کردن متن",
+  "textscaleIncrease": "بزرگ‌تر کردن متن",
 
-  "increase": "بزرگ‌تر",
-  "@increase": {
-    "description": "Tooltip برای دکمه افزایش اندازه متن (A+)."
-  },
-
-  "decrease": "کوچک‌تر",
-  "@decrease": {
-    "description": "Tooltip برای دکمه کاهش اندازه متن (A-)."
-  },
-
-  "currentScale": "بزرگ‌نمایی: {value}×",
-  "@currentScale": {
-    "description": "نمایش مقدار فعلی بزرگ‌نمایی متن.",
+  "textscaleCurrent": "بزرگ‌نمایی فعلی: {value} برابر",
+  "@textscaleCurrent": {
+    "description": "مقدار فعلی بزرگ‌نمایی متن.",
     "placeholders": {
       "value": {
-        "type": "String",
-        "example": "1.2"
+        "type": "double"
       }
     }
   }

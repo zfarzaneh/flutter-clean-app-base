@@ -9,28 +9,55 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Lexilearn Demo';
+  String get appTitle => 'Flutter Clean App Base';
 
   @override
-  String get demoTitle => 'Demo: Language, Theme and Zoom';
+  String get navHome => 'Home';
 
   @override
-  String get changeLanguage => 'Change language';
+  String get navExplore => 'Explore';
 
   @override
-  String get themeMode => 'Theme';
+  String get navSettings => 'Settings';
 
   @override
-  String get textSize => 'Text size';
+  String get settingsTitle => 'Settings';
 
   @override
-  String get increase => 'Increase';
+  String get settingsSectionTheme => 'Theme';
 
   @override
-  String get decrease => 'Decrease';
+  String get settingsSectionLanguage => 'Language';
 
   @override
-  String currentScale(String value) {
-    return 'Scale: ${value}x';
+  String get settingsSectionTextSize => 'Text size';
+
+  @override
+  String get themeSystem => 'Follow system';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get langSystem => 'Follow system';
+
+  @override
+  String get langEnglish => 'English';
+
+  @override
+  String get langPersian => 'Persian';
+
+  @override
+  String get textscaleDecrease => 'Decrease text size';
+
+  @override
+  String get textscaleIncrease => 'Increase text size';
+
+  @override
+  String textscaleCurrent(double value) {
+    return 'Current scale: ${value}x';
   }
 }

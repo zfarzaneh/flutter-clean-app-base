@@ -9,28 +9,55 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get appTitle => 'دموی Lexilearn';
+  String get appTitle => 'Flutter Clean App Base';
 
   @override
-  String get demoTitle => 'دمو: زبان، تم و بزرگ‌نمایی';
+  String get navHome => 'خانه';
 
   @override
-  String get changeLanguage => 'تغییر زبان';
+  String get navExplore => 'کاوش';
 
   @override
-  String get themeMode => 'تم';
+  String get navSettings => 'تنظیمات';
 
   @override
-  String get textSize => 'اندازه متن';
+  String get settingsTitle => 'تنظیمات';
 
   @override
-  String get increase => 'بزرگ‌تر';
+  String get settingsSectionTheme => 'تم';
 
   @override
-  String get decrease => 'کوچک‌تر';
+  String get settingsSectionLanguage => 'زبان';
 
   @override
-  String currentScale(String value) {
-    return 'بزرگ‌نمایی: $value×';
+  String get settingsSectionTextSize => 'اندازه متن';
+
+  @override
+  String get themeSystem => 'مطابق تنظیمات سیستم';
+
+  @override
+  String get themeLight => 'روشن';
+
+  @override
+  String get themeDark => 'تاریک';
+
+  @override
+  String get langSystem => 'مطابق زبان سیستم';
+
+  @override
+  String get langEnglish => 'انگلیسی';
+
+  @override
+  String get langPersian => 'فارسی';
+
+  @override
+  String get textscaleDecrease => 'کوچک‌تر کردن متن';
+
+  @override
+  String get textscaleIncrease => 'بزرگ‌تر کردن متن';
+
+  @override
+  String textscaleCurrent(double value) {
+    return 'بزرگ‌نمایی فعلی: $value برابر';
   }
 }

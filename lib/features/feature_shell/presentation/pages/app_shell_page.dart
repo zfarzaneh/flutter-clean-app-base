@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/localization/app_localizations.dart';
 import '../../../feature_home/presentation/pages/home_page.dart';
 import '../../../feature_explore/presentation/pages/explore_page.dart';
 import '../../../feature_settings/presentation/pages/settings_page.dart';
@@ -22,26 +23,24 @@ class _AppShellPageState extends State<AppShellPage> {
     SettingsPage(),
   ];
 
-  final List<String> _titles = <String>[
-    'Home',
-    'Explore',
-    'Settings',
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
+    final t = AppLocalizations.of(context)!;
+
+    final List<String> titles = <String>[
+      t.navHome,
+      t.navExplore,
+      t.navSettings,
+    ];
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_currentIndex]),
+        title: Text(titles[_currentIndex]),
       ),
       body: IndexedStack(
         index: _currentIndex,
         children: _pages,
       ),
-
-      // Use Material 3 NavigationBar to benefit from your navigationBarTheme.
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (int index) {
@@ -49,21 +48,21 @@ class _AppShellPageState extends State<AppShellPage> {
             _currentIndex = index;
           });
         },
-        destinations: const <NavigationDestination>[
+        destinations: <NavigationDestination>[
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: t.navHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.search),
-            selectedIcon: Icon(Icons.search_rounded),
-            label: 'Explore',
+            icon: const Icon(Icons.search),
+            selectedIcon: const Icon(Icons.search_rounded),
+            label: t.navExplore,
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: t.navSettings,
           ),
         ],
       ),
