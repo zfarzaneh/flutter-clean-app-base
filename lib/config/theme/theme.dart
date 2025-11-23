@@ -29,16 +29,21 @@ class AppThemes {
         Color? background,
       }) {
     final bool isLight = mode == ThemeMode.light;
+    final ColorScheme schemeLight = AppColorSchemes.light();
+    final ColorScheme schemeDark = AppColorSchemes.dark();
 
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
+        // Status bar color (top)
+        statusBarColor: isLight ? schemeLight.background : schemeDark.surfaceVariant,
         statusBarIconBrightness:
         isLight ? Brightness.dark : Brightness.light,
         statusBarBrightness:
         isLight ? Brightness.light : Brightness.dark,
+
+        // Navigation bar (bottom)
         systemNavigationBarColor:
-        background ?? (isLight ? Colors.white : const Color(0xFF121212)),
+        background ?? (isLight ? schemeLight.surfaceVariant : schemeDark.surfaceVariant),
         systemNavigationBarIconBrightness:
         isLight ? Brightness.dark : Brightness.light,
         systemNavigationBarDividerColor: Colors.transparent,
@@ -76,17 +81,16 @@ class AppThemes {
       colorScheme: scheme,
       textTheme: _textTheme().apply(fontSizeFactor: textScale),
 
+      scaffoldBackgroundColor: scheme.background,
       // AppBar configuration for light theme.
       appBarTheme: AppBarTheme(
         elevation: 0,
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.background,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
-        systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: scheme.surface,
-          statusBarIconBrightness: Brightness.dark,
-          statusBarBrightness: Brightness.light,
-        ),
+
+
+
       ),
 
       // Switch styling for light theme.
@@ -192,19 +196,13 @@ class AppThemes {
       // AppBar configuration for dark theme.
       appBarTheme: AppBarTheme(
         elevation: 0,
-        scrolledUnderElevation: 0,
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
+        backgroundColor: scheme.surfaceVariant,
+        foregroundColor: scheme.onBackground,
         surfaceTintColor: Colors.transparent,
-        systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-          systemNavigationBarColor: scheme.background,
-          systemNavigationBarIconBrightness: Brightness.light,
-        ),
+
       ),
 
+      scaffoldBackgroundColor: scheme.surfaceVariant,
       // Input decoration styling for dark theme.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

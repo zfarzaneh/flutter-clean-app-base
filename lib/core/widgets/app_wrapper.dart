@@ -26,16 +26,25 @@ class _AppWrapperState extends State<AppWrapper>
     with WidgetsBindingObserver {
 
   @override
+  @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: [SystemUiOverlay.top],
+    );
   }
 
+
+  @override
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+
     super.dispose();
   }
+
 
   // -----------------------------
   // Handle system locale changes
@@ -70,6 +79,7 @@ class _AppWrapperState extends State<AppWrapper>
   }
 
   @override
+  @override
   Widget build(BuildContext context) {
     final themeCubit = locator<ThemeCubit>();
     final localizationCubit = locator<LocalizationCubit>();
@@ -95,10 +105,35 @@ class _AppWrapperState extends State<AppWrapper>
                 darkTheme: AppThemes.dark(),
                 themeMode: themeState.themeMode,
 
+                // IMPORTANT: system bars must be configured INSIDE builder
                 builder: (context, child) {
-                  final mq = MediaQuery.of(context);
+                  final mediaQuery = MediaQuery.of(context);
+                  final theme = Theme.of(context);
+
+                  final bool isSystemDark = theme.brightness == Brightness.dark;
+                  final ThemeMode systemMode =
+                  isSystemDark ? ThemeMode.dark : ThemeMode.light;
+
+                  final ThemeMode effectiveMode =
+                  themeState.themeMode == ThemeMode.system
+                      ? systemMode
+                      : themeState.themeMode;
+
+                  // Use NavigationBar background color if provided, otherwise fallback to surface
+                  final Color navBarColor =
+                      theme.navigationBarTheme.backgroundColor ??
+                          theme.colorScheme.surface;
+
+                  AppThemes.setSystemBars(
+                    effectiveMode,
+                    background: navBarColor,
+                  );
+
+
                   return MediaQuery(
-                    data: mq.copyWith(textScaleFactor: themeState.fontScale),
+                    data: mediaQuery.copyWith(
+                      textScaleFactor: themeState.fontScale,
+                    ),
                     child: child!,
                   );
                 },
@@ -111,4 +146,5 @@ class _AppWrapperState extends State<AppWrapper>
       ),
     );
   }
+
 }

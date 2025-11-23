@@ -33,7 +33,10 @@ class _AppShellPageState extends State<AppShellPage> {
       t.navSettings,
     ];
 
-    return Scaffold(
+    return SafeArea(
+        top: true,
+        bottom: false,
+        child: Scaffold(
       appBar: AppBar(
         title: Text(titles[_currentIndex]),
       ),
@@ -66,6 +69,7 @@ class _AppShellPageState extends State<AppShellPage> {
           ),
         ],
       ),
+        ),
     );
   }
 }
