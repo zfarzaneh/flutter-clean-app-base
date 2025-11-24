@@ -312,3 +312,14 @@ Presentation (UI, Cubit)
 Each layer depends only on the layer below it — never upward.
 
 Clean, predictable, maintainable.
+
+### 🧪 Tests
+
+This template currently does **not** include test files.  
+A testing setup (unit, widget, and integration tests) will be added in future updates.
+### 📄 License
+
+This project is licensed under the **MIT License** – feel free to use, modify, and distribute it.
+
+See the `LICENSE` file for details.
+
