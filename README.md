@@ -20,13 +20,17 @@ This template provides a clean foundation for building real applications with a 
 
 Dark & Light mode, Localization (EN/FA), and Global Text Scaling
 
-| Light Mode | Dark Mode | Home Page |
-|-----------|-----------|-----------|
-| <img src="https://github.com/user-attachments/assets/0895b7ca-2571-44b4-aedf-ff65ab70e820" width="180"> | <img src="https://github.com/user-attachments/assets/2d66f7c7-db4c-4310-8438-3ebaefab4578" width="180"> | <img src="https://github.com/user-attachments/assets/900032a7-32f6-4db6-ae4d-7dab0be0b4af" width="180"> |
+<table>
+<tr>
+<td align="center"><b>Light Mode</b><div style="height:1px; background:#ccc; margin:6px 0;"></div><img src="https://github.com/user-attachments/assets/0895b7ca-2571-44b4-aedf-ff65ab70e820" width="220"></td>
+<td align="center"><b>Dark Mode</b><div style="height:1px; background:#ccc; margin:6px 0;"></div><img src="https://github.com/user-attachments/assets/2d66f7c7-db4c-4310-8438-3ebaefab4578" width="220"></td>
+<td align="center"><b>Home Page</b><div style="height:1px; background:#ccc; margin:6px 0;"></div><img src="https://github.com/user-attachments/assets/900032a7-32f6-4db6-ae4d-7dab0be0b4af" width="220"></td>
+</tr>
+</table>
 
 
+**Note:** You can replace the paths with your actual assets or GitHub image URLs.
 
-(You can replace the paths with your actual assets/ or GitHub image URLs.)
 
 # 📁 Folder Structure
 
