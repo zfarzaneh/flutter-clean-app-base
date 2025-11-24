@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_clean_app_base/core/widgets/splash_page.dart';
 import '../../config/di/locator.dart';
 import '../../config/localization/localization_cubit.dart';
 import '../../config/localization/localization_state.dart';
 import '../../config/localization/l10n.dart';
+import '../../config/router/app_router.dart';
 import '../../config/theme/theme.dart';
 import '../../config/theme/theme_cubit.dart';
 import '../../features/feature_shell/presentation/pages/app_shell_page.dart';
@@ -83,7 +85,7 @@ class _AppWrapperState extends State<AppWrapper>
   Widget build(BuildContext context) {
     final themeCubit = locator<ThemeCubit>();
     final localizationCubit = locator<LocalizationCubit>();
-
+    final appRouter = locator<AppRouter>();
     return MultiBlocProvider(
       providers: [
         BlocProvider<ThemeCubit>.value(value: themeCubit),
@@ -104,6 +106,9 @@ class _AppWrapperState extends State<AppWrapper>
                 theme: AppThemes.light(),
                 darkTheme: AppThemes.dark(),
                 themeMode: themeState.themeMode,
+
+                onGenerateRoute: appRouter.onGenerateRoute,
+                initialRoute: AppRoutes.splash,
 
                 // IMPORTANT: system bars must be configured INSIDE builder
                 builder: (context, child) {
@@ -137,9 +142,7 @@ class _AppWrapperState extends State<AppWrapper>
                     child: child!,
                   );
                 },
-
-                home: const AppShellPage(),
-              );
+                            );
             },
           );
         },

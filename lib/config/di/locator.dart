@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/utils/prefs_operator.dart';
+import '../router/app_router.dart';
 import '../theme/theme_cubit.dart';
 import '../localization/localization_cubit.dart';
 
@@ -29,4 +30,6 @@ Future<void> setupLocator() async {
   locator.registerLazySingleton<LocalizationCubit>(
         () => LocalizationCubit(locator<PrefsOperator>()),
   );
+
+  locator.registerLazySingleton<AppRouter>(() => AppRouter());
 }
