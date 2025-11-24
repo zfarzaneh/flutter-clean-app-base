@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'app.dart';
 import 'config/di/locator.dart';
 import 'core/widgets/app_wrapper.dart';
 

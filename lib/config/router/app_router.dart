@@ -1,23 +1,36 @@
 import 'package:flutter/material.dart';
+
 import '../../core/widgets/splash_page.dart';
 import '../../features/feature_shell/presentation/pages/app_shell_page.dart';
 
-/// Route name constants used across the app.
+/// Defines all named routes used throughout the application.
+///
+/// Keeping route names in a central place:
+/// - avoids string duplication,
+/// - prevents typos,
+/// - makes navigation easier to maintain.
 class AppRoutes {
+  /// Initial route of the application (splash screen).
   static const String splash = '/';
+
+  /// The main shell that contains bottom navigation and feature modules.
   static const String shell = '/shell';
 
-// Later you can add:
+// Example future routes:
 // static const String home = '/home';
 // static const String explore = '/explore';
 // static const String settings = '/settings';
 }
 
-/// Central application router.
+/// Centralized router responsible for generating routes.
 ///
-/// All route mappings are defined here so that navigation
-/// stays out of the presentation widgets.
+/// This class decouples navigation logic from UI components and ensures that
+/// all route definitions remain consistent and easy to maintain.
 class AppRouter {
+  /// Generates a route based on the given [RouteSettings].
+  ///
+  /// This method is passed to `MaterialApp.onGenerateRoute` so that all
+  /// navigation flows through a single, predictable place.
   Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.splash:
@@ -33,7 +46,7 @@ class AppRouter {
         );
 
       default:
-      // Fallback route
+      // Fallback to the main shell if an unknown route is requested.
         return MaterialPageRoute(
           builder: (_) => const AppShellPage(),
           settings: settings,

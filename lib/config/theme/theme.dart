@@ -35,15 +35,18 @@ class AppThemes {
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
         // Status bar color (top)
-        statusBarColor: isLight ? schemeLight.background : schemeDark.surfaceVariant,
+        statusBarColor:
+        isLight ? schemeLight.background : schemeDark.surfaceVariant,
         statusBarIconBrightness:
         isLight ? Brightness.dark : Brightness.light,
         statusBarBrightness:
         isLight ? Brightness.light : Brightness.dark,
 
-        // Navigation bar (bottom)
-        systemNavigationBarColor:
-        background ?? (isLight ? schemeLight.surfaceVariant : schemeDark.surfaceVariant),
+        // Navigation bar color (bottom)
+        systemNavigationBarColor: background ??
+            (isLight
+                ? schemeLight.surfaceVariant
+                : schemeDark.surfaceVariant),
         systemNavigationBarIconBrightness:
         isLight ? Brightness.dark : Brightness.light,
         systemNavigationBarDividerColor: Colors.transparent,
@@ -81,16 +84,15 @@ class AppThemes {
       colorScheme: scheme,
       textTheme: _textTheme().apply(fontSizeFactor: textScale),
 
+      /// Global background for Scaffold widgets.
       scaffoldBackgroundColor: scheme.background,
+
       // AppBar configuration for light theme.
       appBarTheme: AppBarTheme(
         elevation: 0,
         backgroundColor: scheme.background,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
-
-
-
       ),
 
       // Switch styling for light theme.
@@ -167,16 +169,18 @@ class AppThemes {
 
       // Card styling for light theme.
       cardTheme: CardThemeData(
-          color: scheme.surfaceBright,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20),
-            side:  BorderSide(
-              color: scheme.surfaceVariant, // Border color
-              width: 1.0, // Border width
-            ),),
-          elevation: 4,
-          margin: EdgeInsets.all(8), shadowColor: Colors.black.withOpacity(0.3)
+        color: scheme.surfaceBright,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: scheme.surfaceVariant, // Border color
+            width: 1.0, // Border width
+          ),
+        ),
+        elevation: 4,
+        margin: const EdgeInsets.all(8),
+        shadowColor: Colors.black.withOpacity(0.3),
       ),
-
     );
   }
 
@@ -199,10 +203,11 @@ class AppThemes {
         backgroundColor: scheme.surfaceVariant,
         foregroundColor: scheme.onBackground,
         surfaceTintColor: Colors.transparent,
-
       ),
 
+      /// Global background for Scaffold widgets in dark mode.
       scaffoldBackgroundColor: scheme.surfaceVariant,
+
       // Input decoration styling for dark theme.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -287,13 +292,15 @@ class AppThemes {
       // Card styling for dark theme.
       cardTheme: CardThemeData(
         color: scheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20),
-          side:  BorderSide(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
             color: scheme.surfaceVariant, // Border color
             width: 1.0, // Border width
-          ),),
+          ),
+        ),
         elevation: 8,
-        margin: EdgeInsets.all(8),
+        margin: const EdgeInsets.all(8),
       ),
     );
   }
