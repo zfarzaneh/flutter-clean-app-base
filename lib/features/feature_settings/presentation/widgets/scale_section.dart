@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_clean_app_base/core/extensions/spacing.dart';
 
 import '../../../../config/localization/app_localizations.dart';
 import '../../../../config/theme/theme_cubit.dart';
@@ -46,7 +47,7 @@ class ScaleSection extends StatelessWidget {
                   t.settingsSectionTextSize,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(height: 8),
+                8.ph,
 
                 // Main text scale control row
                 Row(
@@ -91,9 +92,7 @@ class ScaleSection extends StatelessWidget {
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 4),
-
+                4.ph,
                 /// Display the current zoom level to the user
                 Text(
                   t.textscaleCurrent(scale),

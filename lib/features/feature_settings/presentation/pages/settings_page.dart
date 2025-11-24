@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_clean_app_base/core/extensions/spacing.dart';
 
 import '../../../../config/localization/app_localizations.dart';
 import '../../../../config/localization/localization_cubit.dart';
@@ -35,7 +36,7 @@ class SettingsPage extends StatelessWidget {
             t.settingsSectionTheme,
             style: theme.textTheme.titleLarge,
           ),
-          const SizedBox(height: 8),
+          8.ph,
           Card(
             child: BlocBuilder<ThemeCubit, ThemeState>(
               // Only rebuild when theme mode changes.
@@ -91,7 +92,7 @@ class SettingsPage extends StatelessWidget {
             t.settingsSectionLanguage,
             style: theme.textTheme.titleLarge,
           ),
-          const SizedBox(height: 8),
+          8.ph,
           Card(
             child: BlocBuilder<LocalizationCubit, LocalizationState>(
               // Only rebuild when locale changes.
@@ -147,7 +148,7 @@ class SettingsPage extends StatelessWidget {
             t.settingsSectionTextSize,
             style: theme.textTheme.titleLarge,
           ),
-          const SizedBox(height: 8),
+          8.ph,
 
           // Handles font scale changes (zoom in/out) using ThemeCubit.
           const ScaleSection(),
