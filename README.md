@@ -20,24 +20,15 @@ This template provides a clean foundation for building real applications with a 
 
 Dark & Light mode, Localization (EN/FA), and Global Text Scaling
 
-<table>
-  <tr>
-    <th>Home</th>
-    <th>Light Mode</th>
-    <th>Dark Mode</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/900032a7-32f6-4db6-ae4d-7dab0be0b4af" width="180">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/0895b7ca-2571-44b4-aedf-ff65ab70e820" width="180">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/2d66f7c7-db4c-4310-8438-3ebaefab4578" width="180">
-    </td>
-  </tr>
-</table>
+### Light Mode
+ <img src="https://github.com/user-attachments/assets/0895b7ca-2571-44b4-aedf-ff65ab70e820" width="180">
+
+### Dark Mode
+<img src="https://github.com/user-attachments/assets/2d66f7c7-db4c-4310-8438-3ebaefab4578" width="180">
+
+### Home Page
+<img src="https://github.com/user-attachments/assets/900032a7-32f6-4db6-ae4d-7dab0be0b4af" width="180">
+
 
 (You can replace the paths with your actual assets/ or GitHub image URLs.)
 
@@ -153,5 +144,171 @@ flutter build ios --release
 ```bash
 flutter build web --release
 ```
+## 🧱 Architecture Overview
 
+This project follows a **Clean Architecture + Feature-First** structure, designed for scalability, readability, and long-term maintainability.
 
+The architecture is based on four core principles:
+
+1. **Separation of concerns**  
+2. **UI independent from business logic**  
+3. **Testability and clean boundaries**  
+4. **Feature isolation** (modular development)
+
+Below is an overview of each major layer:
+
+---
+
+### 1️⃣ Presentation Layer (UI + State Management)
+
+Located inside:
+```text
+lib/features/**/presentation
+```
+
+This layer contains:
+
+- **Pages / Screens**
+- **Widgets**
+- **Cubit / Bloc (application state)**
+- **Localization text usage**
+- **Theme-aware UI components**
+
+The presentation layer communicates only with the **Domain layer** through UseCases or Cubits.
+
+---
+
+### 2️⃣ Domain Layer (Business Rules)
+
+Located inside:
+```text
+lib/features/**/domain
+```
+
+This layer contains:
+
+- **Entities**  
+- **Repositories (abstract interfaces)**  
+- **Use Cases** (business logic)
+
+The domain layer is **pure Dart** — it has no dependency on Flutter or any external package.  
+This allows easy testing and makes the business logic reusable.
+
+---
+
+### 3️⃣ Data Layer (External Sources)
+
+Located inside:
+```text
+lib/features/**/data
+```
+
+It provides implementations for:
+
+- Repository interfaces
+- API clients (Dio / HTTP)
+- Local storage
+- Mappers & DTOs
+
+This layer converts external data formats (JSON, responses, prefs) into **domain entities**.
+
+---
+
+### 4️⃣ Core Layer (Shared Code Across the App)
+
+Located inside:
+```text
+lib/core
+```
+
+This contains:
+
+- Common widgets
+- Extensions (spacing, context helpers, etc.)
+- Shared utilities
+- Base Cubit/State classes
+- App-wide wrapper (themes, localization, navigation)
+
+Core contains everything that multiple features may reuse.
+
+---
+
+### 5️⃣ Config Layer (App-Wide Configuration)
+
+Located inside:
+```text
+lib/config
+```
+
+This layer manages:
+
+- **Dependency Injection (GetIt)**
+- **Theme system (light/dark)**
+- **Localization system (ARB + gen-l10n)**
+- **Routing**
+- **App color schemes**
+- **Global settings**
+
+This is where global systems live — not feature-specific logic.
+
+---
+
+## 🧩 Why Feature-First?
+
+The project uses a **feature-first structure**, meaning each app module (Home, Explore, Settings, Auth, etc.) has its own:
+
+data/
+domain/
+presentation/
+
+Advantages:
+
+- No huge “screens” folder
+- Each feature is isolated and easy to maintain
+- Easier onboarding for new developers
+- Better testability
+- Perfect for medium-to-large Flutter apps
+
+---
+
+## 🛠 How State Management Fits In
+
+The project uses:
+
+Cubit (via flutter_bloc)
+
+- UI listens to Cubit state streams
+- Cubits call repositories or use-cases
+- Repositories fetch data from remote/local sources
+
+This ensures UI stays clean and reactive.
+
+---
+
+## 🔌 Dependency Injection (GetIt)
+
+All repositories, services, and cubits register in:
+```text
+lib/config/di/locator.dart
+```
+
+and are resolved throughout the app using:
+
+```dart
+sl<MyService>();
+```
+This completely removes the need for instantiating classes manually and makes unit testing easier.
+### 🏁 Summary Diagram
+
+```text
+Presentation (UI, Cubit)
+        ↓
+     Domain (UseCases, Entities)
+        ↓
+       Data (API, Local)
+        ↓
+      External (HTTP, Prefs)
+```
+Each layer depends only on the layer below it — never upward.
+
+Clean, predictable, maintainable.
