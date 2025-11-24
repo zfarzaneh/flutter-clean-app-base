@@ -4,26 +4,35 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/localization/app_localizations.dart';
 import '../../../../config/theme/theme_cubit.dart';
 
-/// Section widget that controls the global text scale factor.
+/// A settings panel widget that allows the user to adjust the global
+/// text scale factor of the application.
 ///
-/// It uses [ThemeCubit] to read and update the `fontScale` value,
-/// which is then applied globally in `MaterialApp.builder`.
+/// This widget communicates with [ThemeCubit], which stores the current
+/// `fontScale` and persists it through `PrefsOperator`.
+///
+/// The updated scale is applied globally inside `MaterialApp.builder`,
+/// ensuring that all text in the app reflects the selected zoom level.
 class ScaleSection extends StatelessWidget {
   const ScaleSection({super.key});
 
-  // Minimum and maximum allowed font scale.
+  /// Minimum allowed global text scale.
   static const double _minScale = 0.8;
+
+  /// Maximum allowed global text scale.
   static const double _maxScale = 1.6;
+
+  /// Amount of change per increment/decrement step.
   static const double _step = 0.1;
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final AppLocalizations t = AppLocalizations.of(context)!;
 
     return BlocBuilder<ThemeCubit, ThemeState>(
-      buildWhen: (previous, current) =>
+      // Only rebuild if the font scale value changes.
+      buildWhen: (ThemeState previous, ThemeState current) =>
       previous.fontScale != current.fontScale,
-      builder: (context, state) {
+      builder: (BuildContext context, ThemeState state) {
         final double scale = state.fontScale;
 
         return Card(
@@ -32,13 +41,17 @@ class ScaleSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Section title
                 Text(
                   t.settingsSectionTextSize,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
+
+                // Main text scale control row
                 Row(
                   children: [
+                    /// Decrease text scale button
                     IconButton(
                       tooltip: t.textscaleDecrease,
                       icon: const Icon(Icons.remove),
@@ -46,11 +59,11 @@ class ScaleSection extends StatelessWidget {
                         final double next = (scale - _step)
                             .clamp(_minScale, _maxScale)
                             .toDouble();
-                        context
-                            .read<ThemeCubit>()
-                            .setFontScale(next);
+                        context.read<ThemeCubit>().setFontScale(next);
                       },
                     ),
+
+                    /// Slider for smooth text scale control
                     Expanded(
                       child: Slider(
                         value: scale.clamp(_minScale, _maxScale),
@@ -60,12 +73,12 @@ class ScaleSection extends StatelessWidget {
                         ((_maxScale - _minScale) / _step).round(),
                         label: scale.toStringAsFixed(1),
                         onChanged: (double value) {
-                          context
-                              .read<ThemeCubit>()
-                              .setFontScale(value);
+                          context.read<ThemeCubit>().setFontScale(value);
                         },
                       ),
                     ),
+
+                    /// Increase text scale button
                     IconButton(
                       tooltip: t.textscaleIncrease,
                       icon: const Icon(Icons.add),
@@ -73,14 +86,15 @@ class ScaleSection extends StatelessWidget {
                         final double next = (scale + _step)
                             .clamp(_minScale, _maxScale)
                             .toDouble();
-                        context
-                            .read<ThemeCubit>()
-                            .setFontScale(next);
+                        context.read<ThemeCubit>().setFontScale(next);
                       },
                     ),
                   ],
                 ),
+
                 const SizedBox(height: 4),
+
+                /// Display the current zoom level to the user
                 Text(
                   t.textscaleCurrent(scale),
                   style: Theme.of(context)

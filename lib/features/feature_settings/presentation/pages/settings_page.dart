@@ -12,14 +12,16 @@ import '../widgets/scale_section.dart';
 /// This page exposes three main sections:
 /// - Theme mode (System / Light / Dark)
 /// - Language (System / English / Persian)
-/// - Text size (font scale)
+/// - Text size (font scale via [ScaleSection])
+///
+/// It is intended to be used as one of the tabs in the shell/navigation layout.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final t = AppLocalizations.of(context)!;
+    final AppLocalizations t = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -36,9 +38,10 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: 8),
           Card(
             child: BlocBuilder<ThemeCubit, ThemeState>(
-              buildWhen: (previous, current) =>
+              // Only rebuild when theme mode changes.
+              buildWhen: (ThemeState previous, ThemeState current) =>
               previous.themeMode != current.themeMode,
-              builder: (context, state) {
+              builder: (BuildContext context, ThemeState state) {
                 final ThemeMode mode = state.themeMode;
 
                 return Column(
@@ -49,9 +52,7 @@ class SettingsPage extends StatelessWidget {
                       groupValue: mode,
                       onChanged: (ThemeMode? value) {
                         if (value != null) {
-                          context
-                              .read<ThemeCubit>()
-                              .setThemeMode(value);
+                          context.read<ThemeCubit>().setThemeMode(value);
                         }
                       },
                     ),
@@ -61,9 +62,7 @@ class SettingsPage extends StatelessWidget {
                       groupValue: mode,
                       onChanged: (ThemeMode? value) {
                         if (value != null) {
-                          context
-                              .read<ThemeCubit>()
-                              .setThemeMode(value);
+                          context.read<ThemeCubit>().setThemeMode(value);
                         }
                       },
                     ),
@@ -73,9 +72,7 @@ class SettingsPage extends StatelessWidget {
                       groupValue: mode,
                       onChanged: (ThemeMode? value) {
                         if (value != null) {
-                          context
-                              .read<ThemeCubit>()
-                              .setThemeMode(value);
+                          context.read<ThemeCubit>().setThemeMode(value);
                         }
                       },
                     ),
@@ -97,9 +94,11 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: 8),
           Card(
             child: BlocBuilder<LocalizationCubit, LocalizationState>(
-              buildWhen: (previous, current) =>
+              // Only rebuild when locale changes.
+              buildWhen:
+                  (LocalizationState previous, LocalizationState current) =>
               previous.locale != current.locale,
-              builder: (context, state) {
+              builder: (BuildContext context, LocalizationState state) {
                 final String? code = state.locale?.languageCode;
 
                 return Column(
@@ -109,9 +108,8 @@ class SettingsPage extends StatelessWidget {
                       value: null,
                       groupValue: code,
                       onChanged: (String? _) {
-                        context
-                            .read<LocalizationCubit>()
-                            .setLocale(null);
+                        // Null means: follow system locale.
+                        context.read<LocalizationCubit>().setLocale(null);
                       },
                     ),
                     RadioListTile<String?>(
@@ -150,6 +148,8 @@ class SettingsPage extends StatelessWidget {
             style: theme.textTheme.titleLarge,
           ),
           const SizedBox(height: 8),
+
+          // Handles font scale changes (zoom in/out) using ThemeCubit.
           const ScaleSection(),
 
           const SizedBox(height: 24),
